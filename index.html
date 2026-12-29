@@ -27,12 +27,13 @@ html,body{margin:0;background:#10191f}
 </main></section>
 <script>
 (()=>{
- const version='3f0a62307bb06b28',size=15361385,digest='3ec776cd016fcedf83adbeb374015506b50dfe26e3ce7987f97b509bd7bfa8f9'
+ const version='696df3c4f46980da',size=14417878,digest='9f431cd23228bbc6c426796ffa37a5fee90d59f91fcd5f6a9d8275bb1e17f63f'
  const local=null/*OFFLINE*/
  const $=id=>document.getElementById(id)
  const form=$('unlock'),bar=$('bar'),info=$('desc'),retry=$('retry'),entry=$('key')
  const waiting=$('waiting'),dock=$('dock')
  const unpack=s=>{
+  if(s.length>1024&&Uint8Array.fromBase64)return Uint8Array.fromBase64(s)
   const binary=atob(s.replace(/-/g,'+').replace(/_/g,'/')),buf=new Uint8Array(binary.length)
   for(let i=0;i<binary.length;i++)buf[i]=binary.charCodeAt(i)
   return buf
